@@ -1,4 +1,4 @@
-import { FaDocker, FaFlutter, FaGithub, FaLaravel, FaPython, FaReact } from 'react-icons/fa6';
+import { FaDocker, FaFlutter, FaGithub, FaLaravel, FaPython, FaPhp, FaReact } from 'react-icons/fa6';
 import {
     LuArrowDown,
     LuArrowRight,
@@ -9,6 +9,7 @@ import {
     LuChartPie,
     LuCodeXml,
     LuDatabase,
+    LuDumbbell,
     LuGlobe,
     LuKeyRound,
     LuLanguages,
@@ -24,6 +25,7 @@ import {
     LuStar,
     LuTabletSmartphone,
     LuTrophy,
+    LuUsers,
     LuVideo,
     LuWandSparkles,
     LuWind,
@@ -111,6 +113,40 @@ const featuredProjects = [
             { value: 'IQD/USD', label: 'Multi-Currency' },
             { value: 'KU/EN', label: 'Bilingual' },
             { value: 'JWT', label: 'Sanctum Auth' },
+        ],
+    },
+    {
+        id: 'kfgym',
+        hue: '#f97316',
+        ribbonBadge: 'Featured Project',
+        ribbonSubtitle: 'Full-Stack SaaS',
+        status: 'Live in Production',
+        focus: '50% 20%',
+        imageAlt: 'KF Gym Management System — Admin Dashboard showing membership stats, revenue, and dual-zone management',
+        title: 'KF Gym Management System',
+        desc: 'A production-grade, bilingual (Kurdish / English) gym management SaaS powering two independent gym branches — KF Gym (men) and KF Lady Zone (women) — from a single platform. Each branch runs its own dashboard, membership registry, subscription plans, and financial ledger, while the central admin oversees cross-branch analytics, attendance heat-maps, and automated end-of-month reports.',
+        features: [
+            { icon: LuDumbbell, label: 'Dual-Branch Zones' },
+            { icon: LuUsers, label: 'Member Management' },
+            { icon: LuChartLine, label: 'Financial Reports' },
+            { icon: LuReceiptText, label: 'Subscription Plans' },
+            { icon: LuSmartphone, label: 'Body Measurements' },
+        ],
+        techStack: [
+            { icon: FaLaravel, label: 'Laravel 10' },
+            { icon: FaPhp, label: 'PHP 8' },
+            { icon: LuDatabase, label: 'MySQL' },
+            { icon: LuWind, label: 'Blade / Alpine' },
+            { icon: LuLanguages, label: 'Kurdish / EN' },
+        ],
+        actions: [
+            { href: 'https://github.com/randzana/kfgym.git', icon: FaGithub, label: 'Source Code', type: 'primary' },
+        ],
+        stats: [
+            { value: '2', label: 'Gym Zones' },
+            { value: '554+', label: 'Active Members' },
+            { value: 'IQD', label: 'Multi-Currency' },
+            { value: 'KU/EN', label: 'Bilingual UI' },
         ],
     },
     {

@@ -1,0 +1,145 @@
+/* ===================================================
+   SPLASH SCREEN — Full-screen cover shown on first visit
+   =================================================== */
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    will-change: opacity;
+}
+
+/* ---- Faint grid overlay ---- */
+.splash-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+    opacity: 0.4;
+}
+
+/* ---- Corner marks ---- */
+.splash-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--accent);
+    border-style: solid;
+    opacity: 0.6;
+    animation: splashCornerIn 0.6s var(--ease-out) 0.1s both;
+}
+
+.splash-corner--tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+.splash-corner--tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+.splash-corner--bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+.splash-corner--br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+
+@keyframes splashCornerIn {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 0.6; transform: scale(1); }
+}
+
+/* ---- Center name block ---- */
+.splash-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.splash-name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.04em;
+    line-height: 1;
+    user-select: none;
+}
+
+.splash-letter {
+    font-family: var(--font-display, var(--font-sans));
+    font-size: clamp(4rem, 14vw, 11rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+    display: inline-block;
+}
+
+.splash-letter--muted {
+    color: var(--fg-muted);
+}
+
+.splash-sep {
+    display: inline-block;
+    width: clamp(10px, 2vw, 24px);
+}
+
+.splash-role {
+    font-family: var(--font-mono);
+    font-size: clamp(0.65rem, 1.6vw, 0.8rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    white-space: nowrap;
+}
+
+/* ---- Accent ring behind the name ---- */
+.splash-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: clamp(220px, 55vw, 560px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    box-shadow: 0 0 60px 10px color-mix(in srgb, var(--accent) 8%, transparent);
+    pointer-events: none;
+    animation: splashRingPulse 3s ease-in-out infinite;
+}
+
+@keyframes splashRingPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.025); }
+}
+
+/* ---- Progress bar ---- */
+.splash-bar-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line);
+}
+
+.splash-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent-ink));
+    will-change: transform;
+}
+
+/* ---- Counter ---- */
+.splash-counter {
+    position: absolute;
+    bottom: 20px;
+    right: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .splash-ring { animation: none; }
+    .splash-corner { animation: none; opacity: 0.6; }
+}
