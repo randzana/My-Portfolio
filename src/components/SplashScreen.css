@@ -131,8 +131,8 @@
 /* ---- Counter ---- */
 .splash-counter {
     position: absolute;
-    bottom: 20px;
-    right: 28px;
+    bottom: 28px;
+    right: 60px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;

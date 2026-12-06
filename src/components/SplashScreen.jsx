@@ -96,7 +96,7 @@ export default function SplashScreen({ onDone }) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.75 }}
                         >
-                            Full-Stack Developer &amp; UI/UX Designer
+                            Full-Stack Developer
                         </motion.p>
 
                         {/* Animated accent ring */}
