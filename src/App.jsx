@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import CursorGlow from './components/CursorGlow';
 import About from './components/About';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
@@ -14,6 +15,7 @@ import MobileTabBar from './components/MobileTabBar';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <CursorGlow />
       <div className="noise-overlay" aria-hidden="true" />
       <Navbar />
       <main id="main" tabIndex={-1}>

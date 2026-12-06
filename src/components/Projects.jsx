@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { FaFigma, FaGithub } from 'react-icons/fa6';
 import { LuArrowRight, LuArrowUpRight } from 'react-icons/lu';
 import Reveal from './ui/Reveal';
@@ -57,6 +59,15 @@ const projects = [
         github: 'https://github.com/randzana/LIive-Menu-For-Diwaxani-Nali.git',
         live: 'https://diwaxan.netlify.app/',
     },
+    {
+        title: 'KF Gym',
+        desc: 'A gym management platform for membership tracking, attendance, subscription plans, and financial reporting.',
+        techs: ['Laravel', 'MySQL', 'PHP'],
+        tag: 'Web',
+        hue: '#f97316',
+        github: 'https://github.com/randzana/kfgym.git',
+        live: '#',
+    },
 ];
 
 // '#' is a placeholder for "no live build yet" — never render it as a link.
@@ -71,11 +82,35 @@ function ProjectCard({ project }) {
     const live = hasLive(project);
     const liveLabel = project.liveLabel || 'Live demo';
     const LiveIcon = project.liveIcon || LuArrowUpRight;
-    // The whole card opens the live build when there is one, else the repo.
     const primaryHref = live ? project.live : project.github;
 
+    const cardRef = useRef(null);
+
+    const handleTilt = e => {
+        trackSpotlight(e);
+        const card = cardRef.current;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty('--tilt-x', `${(-y * 7).toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`);
+    };
+
+    const resetTilt = e => {
+        const card = cardRef.current;
+        if (!card) return;
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+    };
+
     return (
-        <article className="proj-card card card-hover spotlight" onPointerMove={trackSpotlight}>
+        <article
+            ref={cardRef}
+            className="proj-card card card-hover spotlight"
+            onPointerMove={handleTilt}
+            onPointerLeave={resetTilt}
+        >
             <div className="proj-card-top">
                 <span className="chip chip-mono proj-cat">
                     <span className="proj-cat-dot" style={{ '--proj-hue': project.hue }} aria-hidden="true" />

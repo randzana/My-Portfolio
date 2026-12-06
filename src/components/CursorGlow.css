@@ -1,0 +1,74 @@
+/* Custom cursor — desktop/pointer only. The default cursor is preserved;
+   these elements are strictly decorative overlays. */
+
+@media (hover: hover) and (pointer: fine) {
+    .cursor-dot,
+    .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: calc(var(--z-noise) + 1);
+        border-radius: 50%;
+        will-change: transform;
+        /* Keep them off screen until first mouse move */
+    }
+
+    /* Small precise dot */
+    .cursor-dot {
+        width: 6px;
+        height: 6px;
+        margin: -3px 0 0 -3px;
+        background: var(--accent);
+        mix-blend-mode: normal;
+        transition:
+            width 0.3s var(--ease-out),
+            height 0.3s var(--ease-out),
+            margin 0.3s var(--ease-out),
+            opacity 0.3s ease,
+            background-color 0.3s ease;
+    }
+
+    .cursor-dot.is-hovering {
+        width: 10px;
+        height: 10px;
+        margin: -5px 0 0 -5px;
+        background: var(--fg);
+    }
+
+    /* Larger trailing ring */
+    .cursor-ring {
+        width: 400px;
+        height: 400px;
+        margin: -200px 0 0 -200px;
+        background: radial-gradient(
+            circle,
+            rgba(255, 74, 61, 0.055) 0%,
+            transparent 65%
+        );
+        transition:
+            opacity 0.4s ease,
+            width 0.5s var(--ease-out),
+            height 0.5s var(--ease-out),
+            margin 0.5s var(--ease-out);
+    }
+
+    .cursor-ring.is-hovering {
+        width: 500px;
+        height: 500px;
+        margin: -250px 0 0 -250px;
+        background: radial-gradient(
+            circle,
+            rgba(255, 74, 61, 0.07) 0%,
+            transparent 60%
+        );
+    }
+}
+
+/* Hide on touch / no-hover */
+@media not all and (hover: hover) {
+    .cursor-dot,
+    .cursor-ring {
+        display: none;
+    }
+}
