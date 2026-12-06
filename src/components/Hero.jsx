@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
     AnimatePresence,
     animate,
@@ -18,6 +18,7 @@ import {
     LuPlay,
     LuTrophy,
 } from 'react-icons/lu';
+const HeroScene = lazy(() => import('./HeroScene'));
 import { EASE_OUT } from '../lib/motion';
 import { CV_FILE, CV_FILENAME } from '../lib/profile';
 import { goToSection } from '../lib/scroll';
@@ -342,6 +343,9 @@ export default function Hero() {
     return (
         <section className="hero" id="hero">
             <div className="hero-backdrop bg-grid" aria-hidden="true" />
+            <Suspense fallback={null}>
+                <HeroScene paused={motionPaused} />
+            </Suspense>
 
             <div className="container hero-inner">
                 <div className="hero-main">

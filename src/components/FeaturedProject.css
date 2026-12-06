@@ -69,6 +69,22 @@
     .fp-card:hover .fp-feature-icon {
         border-color: var(--line-strong);
     }
+
+    .fp-card:hover {
+        border-color: color-mix(in srgb, var(--fp-hue, var(--line-strong)) 30%, var(--line-strong));
+        box-shadow:
+            var(--highlight),
+            var(--shadow-md),
+            0 24px 72px -24px color-mix(in srgb, var(--fp-hue, transparent) 55%, transparent);
+        transition:
+            border-color 0.5s ease,
+            box-shadow 0.5s ease,
+            transform 0.5s var(--ease-out);
+    }
+
+    .fp-card:hover .fp-media {
+        border-color: color-mix(in srgb, var(--fp-hue, var(--line)) 20%, var(--line));
+    }
 }
 
 /* ---------- Content ---------- */

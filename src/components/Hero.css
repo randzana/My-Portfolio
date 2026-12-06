@@ -37,8 +37,51 @@
 .hero-backdrop {
     position: absolute;
     inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* ===== 3D SCENE ===== */
+.hero-scene {
+    position: absolute;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
+    /* Fade the canvas edges so the geometry blends into the section */
+    mask-image: radial-gradient(ellipse 85% 85% at 65% 48%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 65% 48%, #000 30%, transparent 80%);
+}
+
+.hero-scene canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Aurora glow — slow drifting radial that adds depth behind the portrait */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 65% at 72% 42%, rgba(255, 74, 61, 0.055) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 70%, rgba(255, 74, 61, 0.025) 0%, transparent 60%);
+    animation: heroAurora 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroAurora {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.75;
+    }
+    50% {
+        opacity: 1;
+    }
+    to {
+        transform: translate(28px, -18px) scale(1.08);
+        opacity: 0.85;
+    }
 }
 
 .hero-inner {
@@ -168,6 +211,12 @@
     height: 0.156em;
     border-radius: 50%;
     background: var(--accent);
+    animation: dotGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes dotGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 74, 61, 0); }
+    50% { box-shadow: 0 0 10px 4px rgba(255, 74, 61, 0.35); }
 }
 
 /* ===== ROTATING ROLE ===== */
@@ -851,6 +900,16 @@
     }
 }
 
+/* ===== MOBILE — hide the 3D scene canvas ===== */
+@media (max-width: 600px) {
+    .hero-scene {
+        display: none;
+    }
+    .hero::after {
+        display: none;
+    }
+}
+
 /* ===== REDUCED MOTION ===== */
 /* Nothing loops here, so the strip needs no toggle and fades evenly at both ends. */
 @media (prefers-reduced-motion: reduce) {
@@ -864,5 +923,10 @@
 
     .hero-marquee-viewport {
         --fade: linear-gradient(90deg, transparent, #000 var(--fade-in), #000 calc(100% - var(--fade-in)), transparent);
+    }
+
+    .hero::after,
+    .hero-title-dot::after {
+        animation: none;
     }
 }
