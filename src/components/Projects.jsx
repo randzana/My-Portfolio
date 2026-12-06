@@ -59,15 +59,6 @@ const projects = [
         github: 'https://github.com/randzana/LIive-Menu-For-Diwaxani-Nali.git',
         live: 'https://diwaxan.netlify.app/',
     },
-    {
-        title: 'KF Gym',
-        desc: 'A gym management platform for membership tracking, attendance, subscription plans, and financial reporting.',
-        techs: ['Laravel', 'MySQL', 'PHP'],
-        tag: 'Web',
-        hue: '#f97316',
-        github: 'https://github.com/randzana/kfgym.git',
-        live: '#',
-    },
 ];
 
 // '#' is a placeholder for "no live build yet" — never render it as a link.
