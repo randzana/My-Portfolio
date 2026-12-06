@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 
@@ -24,7 +24,7 @@ function PhoneModel({ mouse, paused }) {
     const ringRef1 = useRef();
     const ringRef2 = useRef();
     const ringRef3 = useRef();
-    const velRef = useRef({ x: 0, y: 0, rot: 0 });
+    const velRef = useRef({ x: 0, y: 0 });
     const timeRef = useRef(0);
 
     const bodyShape = makePhoneShape(1.4, 2.6, 0.22);
@@ -45,7 +45,6 @@ function PhoneModel({ mouse, paused }) {
         velRef.current.x += (targetX - velRef.current.x) * 0.03;
         velRef.current.y += (targetY - velRef.current.y) * 0.03;
 
-        // Gentle bob + slight auto-tilt
         const bobY = Math.sin(t * 0.7) * 0.08;
         const bobRot = Math.sin(t * 0.5) * 0.03;
 
@@ -53,13 +52,11 @@ function PhoneModel({ mouse, paused }) {
         groupRef.current.rotation.y = velRef.current.y + Math.sin(t * 0.4) * 0.04;
         groupRef.current.position.y = bobY;
 
-        // Pulsing ring opacity
         const pulse = 0.3 + Math.sin(t * 1.1) * 0.15;
         if (ringRef1.current) ringRef1.current.material.opacity = pulse;
         if (ringRef2.current) ringRef2.current.material.opacity = pulse * 0.6;
         if (ringRef3.current) ringRef3.current.material.opacity = pulse * 0.35;
 
-        // Screen glow shimmer
         if (screenRef.current) {
             screenRef.current.material.emissiveIntensity = 0.5 + Math.sin(t * 2.3) * 0.08;
         }
@@ -89,15 +86,11 @@ function PhoneModel({ mouse, paused }) {
                 />
             </mesh>
 
-            {/* Screen UI lines (simulating dashboard rows) */}
+            {/* Screen UI lines */}
             {[0.6, 0.25, -0.1, -0.45, -0.75].map((y, i) => (
                 <mesh key={i} position={[0, y, 0.08]}>
                     <planeGeometry args={[0.8 - i * 0.05, 0.03]} />
-                    <meshBasicMaterial
-                        color="#ff4a3d"
-                        transparent
-                        opacity={0.35 - i * 0.04}
-                    />
+                    <meshBasicMaterial color="#ff4a3d" transparent opacity={0.35 - i * 0.04} />
                 </mesh>
             ))}
 
@@ -108,26 +101,21 @@ function PhoneModel({ mouse, paused }) {
             </mesh>
 
             {/* Orbital rings */}
-            <mesh ref={ringRef1} rotation={[Math.PI / 2, 0, 0.3]} position={[0, 0, 0]}>
+            <mesh ref={ringRef1} rotation={[Math.PI / 2, 0, 0.3]}>
                 <torusGeometry args={[2.0, 0.008, 2, 128]} />
                 <meshBasicMaterial color="#ff4a3d" transparent opacity={0.3} />
             </mesh>
-            <mesh ref={ringRef2} rotation={[Math.PI / 3, 0.5, 0]} position={[0, 0, 0]}>
+            <mesh ref={ringRef2} rotation={[Math.PI / 3, 0.5, 0]}>
                 <torusGeometry args={[2.6, 0.005, 2, 128]} />
                 <meshBasicMaterial color="#ff4a3d" transparent opacity={0.18} />
             </mesh>
-            <mesh ref={ringRef3} rotation={[0.8, Math.PI / 4, 0.2]} position={[0, 0, 0]}>
+            <mesh ref={ringRef3} rotation={[0.8, Math.PI / 4, 0.2]}>
                 <torusGeometry args={[3.2, 0.004, 2, 128]} />
                 <meshBasicMaterial color="#ff4a3d" transparent opacity={0.1} />
             </mesh>
 
             {/* Floating accent dots */}
-            {[
-                [1.8, 0.6, 0],
-                [-1.6, -0.4, 0.2],
-                [0.4, 1.9, -0.1],
-                [-0.5, -1.8, 0.3],
-            ].map(([x, y, z], i) => (
+            {[[1.8, 0.6, 0], [-1.6, -0.4, 0.2], [0.4, 1.9, -0.1], [-0.5, -1.8, 0.3]].map(([x, y, z], i) => (
                 <mesh key={i} position={[x, y, z]}>
                     <sphereGeometry args={[0.04, 8, 8]} />
                     <meshBasicMaterial color="#ff4a3d" transparent opacity={0.6} />
