@@ -41,22 +41,6 @@
     pointer-events: none;
 }
 
-/* ===== 3D SCENE ===== */
-.hero-scene {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* Fade the canvas edges so the geometry blends into the section */
-    mask-image: radial-gradient(ellipse 85% 85% at 65% 48%, #000 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 65% 48%, #000 30%, transparent 80%);
-}
-
-.hero-scene canvas {
-    width: 100% !important;
-    height: 100% !important;
-}
-
 /* Aurora glow — slow drifting radial that adds depth behind the portrait */
 .hero::after {
     content: '';
@@ -900,11 +884,8 @@
     }
 }
 
-/* ===== MOBILE — hide the 3D scene canvas ===== */
+/* ===== MOBILE — drop the aurora glow ===== */
 @media (max-width: 600px) {
-    .hero-scene {
-        display: none;
-    }
     .hero::after {
         display: none;
     }
